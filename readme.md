@@ -21,8 +21,8 @@ Add application screenshots here.
 
 ```text
 images/
-├── main-window.png
-├── duckdb-results.png
+├── main-window.jpg
+├── duckdb-results.jpg
 ```
 
 ![Main Window](images/main-window.jpg)
