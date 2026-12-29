@@ -25,8 +25,8 @@ screenshots/
 ├── duckdb-results.png
 ```
 
-![Image description](screenshots/main-window.png)
-![Image description](screenshots/duckdb-results.png)
+![Image description](images/main-window.png)
+![Image description](images/duckdb-results.png)
 
 
 ## Technology Stack
