@@ -23,7 +23,6 @@ Add application screenshots here.
 screenshots/
 ├── main-window.png
 ├── duckdb-results.png
-└── mysql-connection.png
 ```
 
 ## Technology Stack
