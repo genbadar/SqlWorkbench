@@ -54,6 +54,8 @@ public partial class MainWindow : Window
         SqlEditor.Text =
             "-- Welcome to SQL Workbench\n" +
             "-- Connect to DuckDB or MySQL first.\n\n" +
+            "MySQL DB connection: Server=localhost;Port=3306;User ID=root;Password=test;" +
+            "DuckDB DB Connection: D:\\projects\\Duck_DBases\\sales.db" + 
             "SELECT 'Hello SQL Workbench' AS message;\n";
     }
 
