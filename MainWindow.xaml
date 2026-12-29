@@ -1,0 +1,155 @@
+﻿<Window x:Class="SqlWorkbench.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SqlWorkbench"
+        mc:Ignorable="d"
+        xmlns:avalonEdit="http://icsharpcode.net/sharpdevelop/avalonedit"
+        Title="SQL Workbench"
+        Height="850"
+        Width="1250"
+        MinHeight="600"
+        MinWidth="850"
+        Background="#1E1E1E"
+        Icon="Assets/sqlworkbench.ico"
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel>
+
+        <!-- Connection Toolbar -->
+        <Border DockPanel.Dock="Top"
+                Background="#252526"
+                Padding="10">
+
+            <WrapPanel VerticalAlignment="Center">
+
+                <TextBlock Text="Database:"
+                           Foreground="White"
+                           VerticalAlignment="Center"
+                           Margin="0,0,8,0"/>
+
+                <ComboBox x:Name="DatabaseType"
+                          Width="120"
+                          SelectedIndex="0"
+                          Margin="0,0,10,0">
+
+                    <ComboBoxItem Content="DuckDB"/>
+                    <ComboBoxItem Content="MySQL"/>
+
+                </ComboBox>
+
+                <TextBox x:Name="ConnectionText"
+                         Width="430"
+                         Height="27"
+                         VerticalContentAlignment="Center"
+                         Margin="0,0,8,0"
+                         ToolTip="DuckDB database path or MySQL connection string"
+                         Text="analytics.db"/>
+
+                <Button Content="Browse"
+                        Padding="12,5"
+                        Margin="0,0,8,0"
+                        Click="Browse_Click"/>
+
+                <Button Content="Connect"
+                        Padding="15,5"
+                        Margin="0,0,8,0"
+                        Click="Connect_Click"/>
+
+                <Button Content="+ New Query"
+                        Padding="15,5"
+                        Margin="0,0,8,0"
+                        Click="NewTab_Click"/>
+
+                <Button Content="Execute"
+                        Padding="15,5"
+                        Margin="0,0,8,0"
+                        Click="Execute_Click"/>
+
+                <Button Content="Save SQL"
+                        Padding="15,5"
+                        Click="Save_Click"/>
+
+            </WrapPanel>
+
+        </Border>
+
+        <!-- Status Bar -->
+        <Border DockPanel.Dock="Bottom"
+                Background="#007ACC"
+                Padding="8">
+
+            <TextBlock x:Name="StatusText"
+                       Foreground="White"
+                       Text="Not connected. Connect to a database to begin."/>
+
+        </Border>
+
+        <!-- Query Tabs -->
+        <TabControl x:Name="QueryTabs"
+                    Background="#1E1E1E"
+                    BorderThickness="0">
+
+            <TabItem Header="Query 1">
+
+                <Grid Background="#1E1E1E">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="3*"/>
+                        <RowDefinition Height="6"/>
+                        <RowDefinition Height="2*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- SQL Editor -->
+                    <avalonEdit:TextEditor
+                        x:Name="SqlEditor"
+                        Grid.Row="0"
+                        ShowLineNumbers="True"
+                        FontFamily="Consolas"
+                        FontSize="14"
+                        WordWrap="False"
+                        Background="#1E1E1E"
+                        Foreground="#D4D4D4"
+                        LineNumbersForeground="#858585"
+                        Padding="8"
+                        HorizontalScrollBarVisibility="Auto"
+                        VerticalScrollBarVisibility="Auto"
+                        PreviewKeyDown="Editor_PreviewKeyDown"/>
+
+                    <!-- Resizable Divider -->
+                    <GridSplitter Grid.Row="1"
+                                  Height="6"
+                                  HorizontalAlignment="Stretch"
+                                  VerticalAlignment="Center"
+                                  Background="#454545"
+                                  ResizeDirection="Rows"
+                                  ResizeBehavior="PreviousAndNext"/>
+
+                    <!-- Results -->
+                    <DataGrid x:Name="ResultsGrid"
+                              Grid.Row="2"
+                              AutoGenerateColumns="True"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              Background="#252526"
+                              Foreground="#202020"
+                              GridLinesVisibility="All"
+                              SelectionMode="Extended"
+                              SelectionUnit="Cell"
+                              RowHeaderWidth="35"
+                              HeadersVisibility="All"
+                              EnableRowVirtualization="True"
+                              EnableColumnVirtualization="True"/>
+
+                </Grid>
+
+            </TabItem>
+
+        </TabControl>
+
+    </DockPanel>
+
+</Window>
