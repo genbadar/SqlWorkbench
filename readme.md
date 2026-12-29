@@ -202,7 +202,7 @@ Feel free to open an issue or submit a pull request.
 
 ## License
 
-Choose and add an open-source license before distributing the project. For example, MIT License.
+MIT License.
 
 ---
 
