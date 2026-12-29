@@ -20,13 +20,14 @@ A lightweight Windows desktop SQL editor built with C# and WPF on .NET 10. Conne
 Add application screenshots here.
 
 ```text
-screenshots/
+images/
 ├── main-window.png
 ├── duckdb-results.png
 ```
 
-![Image description](images/main-window.png)
-![Image description](images/duckdb-results.png)
+![Main Window](images/main-window.png)
+
+![DuckDB Results](images/duckdb-results.png)
 
 
 ## Technology Stack
